@@ -1,0 +1,3 @@
+- insert:
+    - id: quota-meter
+      name: 'quota-meter-1.0.0'

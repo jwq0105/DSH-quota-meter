@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session consumption and balance",
+    "description": "Adds a live reading to the composer statistics row below the message input. “Est. spent ≈¥1.23” estimates the balance consumed by the current session from provider-reported token usage with DeepSeek's official price list (peak and off-peak rates), and “Balance ¥12.34” is the remaining available credit of the signed-in DeepSeek account (topped-up plus granted wallets per currency). Click the reading for the token breakdown behind the estimate, the pricing date, the available, topped-up, and granted balances, the last update time, a refresh action, and a link to the Platform usage page. The estimate includes this session's assistant calls and logged compaction summaries; auxiliary calls without logged usage (such as session titles and DeepSeek web-search requests), subagent child sessions, and non-model charges are excluded, so it can be lower than the Platform bill. Actual charges follow the Platform. The reading updates as steps settle; balances refresh after consumption, every 60 seconds, and on account changes. The balance needs a signed-in DeepSeek account and is unavailable for API-key-only use. Other sessions in the same workspace are not summed. Turning the plugin off removes the reading and stops its balance requests."
+  }
+}

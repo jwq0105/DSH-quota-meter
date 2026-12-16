@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10.22 25.78A11 11 0 1 1 25.78 25.78" stroke="url(#quota-meter-mark)" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="18" cy="18" r="3.9" stroke="url(#quota-meter-mark)" stroke-width="2.4"/>
+  <circle cx="18" cy="18" r="1.35" fill="url(#quota-meter-mark)"/>
+  <defs>
+    <linearGradient id="quota-meter-mark" x1="18" y1="7" x2="18" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE"/>
+      <stop offset="1" stop-color="#3F77D8"/>
+    </linearGradient>
+  </defs>
+</svg>
