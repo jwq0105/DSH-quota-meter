@@ -60,6 +60,9 @@ Peak time is Beijing time (UTC+8), Monday through Friday 09:00-12:00 and 14:00-1
 
 The bundle is installed from a local directory and keeps the local name `@local/quota-meter` with `private: true`. To publish it under your own package name, change the `name` in `package.json`, the loader `id` at the top of `client.js`, and the row `name` in `cordis.patch.yml`, then remove `private`. The session-projection key `quotaMeterCost` is independent of the package name.
 
+## Installation Method
+After extraction, you can install it by selecting the extracted folder in DSH under Plugins → Add Plugin. Versions already installed and enabled in the current profile will remain unaffected.
+
 Licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## 中文说明
@@ -81,3 +84,6 @@ Licensed under the MIT License. See [LICENSE](LICENSE).
 - 官方价目表、峰谷规则与节假日来源见上文英文部分。
 
 限制：本会话消耗是**估算而非账单**，实际扣费以平台为准；未记录用量的辅助调用（如会话标题生成、DeepSeek 网页搜索请求）、子代理子会话和非模型费用不计入；仅统计当前会话，不汇总同一工作区的其他会话；仅使用 API Key 时余额不可用；未知模型不会按 0 元伪报。
+
+## 安装方式
+解压后，在 DSH 的 插件 → 添加插件 中选择解压出来的目录即可安装。当前 profile 中已经安装并启用的版本不受影响。
