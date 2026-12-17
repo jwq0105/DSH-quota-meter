@@ -1,6 +1,10 @@
 # DSH-quota-meter
 Add a line at the bottom of the Deepseek Harness window showing the current session's usage and the remaining balance.
 
+> **Install from GitHub:** in DeepSeek Harness open **Plugins → Add plugin**, enter
+> `https://github.com/jwq0105/DSH-quota-meter`, click **Install**, then click **Enable now**.
+> A downloaded `.zip` cannot be installed directly — see [Installation](#installation).
+
 
 # Session consumption and balance meter
 
@@ -56,12 +60,37 @@ Peak time is Beijing time (UTC+8), Monday through Friday 09:00-12:00 and 14:00-1
 - **The balance needs a signed-in DeepSeek account.** API-key-only installations still show the session estimate but mark the balance as unavailable. Shared or non-owner views cannot read the account balance.
 - **The Host projection is required for the estimate.** Without it, the reading shows `—` while the balance can still appear.
 
-## Packaging and publishing
+## Installation
 
-The bundle is installed from a local directory and keeps the local name `@local/quota-meter` with `private: true`. To publish it under your own package name, change the `name` in `package.json`, the loader `id` at the top of `client.js`, and the row `name` in `cordis.patch.yml`, then remove `private`. The session-projection key `quotaMeterCost` is independent of the package name.
+Works with DeepSeek Harness 0.3 (tested on 0.3.0-rc.4, Windows desktop). The package is plain JavaScript with no dependencies and no build step.
 
-## Installation Method
-After extraction, you can install it by selecting the extracted folder in DSH under Plugins → Add Plugin. Versions already installed and enabled in the current profile will remain unaffected.
+### Install directly from GitHub
+
+In DeepSeek Harness open **Plugins → Add plugin**, paste the repository address, click **Install**, and click **Enable now** when the install finishes:
+
+```
+https://github.com/jwq0105/DSH-quota-meter
+```
+
+Closing the dialog without **Enable now** leaves the bundle installed but off; turn it on from its card on the Plugins page. With the `dsh` CLI the same install is:
+
+```sh
+dsh plugin --profile <profile> add github:jwq0105/DSH-quota-meter
+```
+
+The profile records the dependency as `github:jwq0105/DSH-quota-meter` and its lockfile pins the installed commit. A Git-installed bundle is not updated automatically: remove it and add it again to pick up a newer commit.
+
+If DeepSeek Harness reports that it cannot reach GitHub, use the ZIP route below; installing from an extracted local folder does not contact GitHub.
+
+### Install the downloaded ZIP
+
+The **Code → Download ZIP** archive from GitHub is source code, not a bundle archive that DSH can install directly: **Add plugin** does not accept a `.zip` file or a GitHub ZIP link. Extract the archive first, then in **Plugins → Add plugin** enter or pick the folder that **directly contains `package.json`** (the same folder holds `client.js`, `index.js`, and `cordis.patch.yml`), click **Install**, and click **Enable now**.
+
+Windows' **Extract All…** often creates two folders with the same name, for example `C:\Users\<you>\Downloads\DSH-quota-meter-main\DSH-quota-meter-main`. The outer folder contains only the inner one and has no `package.json`; choosing it fails with a message that `package.json` cannot be read. Choose the inner folder instead.
+
+### Package layout
+
+`package.json` names the package `quota-meter-1.0.0`; `cordis.patch.yml` uses the same name for the plugin row (`id: quota-meter`), and the loader at the top of `client.js` uses the same id. The session-projection key `quotaMeterCost` is independent of the package name. All runtime files are committed, so a Git install needs no build-script approval.
 
 Licensed under the MIT License. See [LICENSE](LICENSE).
 
@@ -86,4 +115,33 @@ Licensed under the MIT License. See [LICENSE](LICENSE).
 限制：本会话消耗是**估算而非账单**，实际扣费以平台为准；未记录用量的辅助调用（如会话标题生成、DeepSeek 网页搜索请求）、子代理子会话和非模型费用不计入；仅统计当前会话，不汇总同一工作区的其他会话；仅使用 API Key 时余额不可用；未知模型不会按 0 元伪报。
 
 ## 安装方式
-解压后，在 DSH 的 插件 → 添加插件 中选择解压出来的目录即可安装。当前 profile 中已经安装并启用的版本不受影响。
+
+适用于 DeepSeek Harness 0.3（已在 Windows 0.3.0-rc.4 上验证）。插件是纯 JavaScript，没有依赖，也不需要构建。
+
+### 直接从 GitHub 安装
+
+在 DeepSeek Harness 中打开 **插件 → 添加插件**，粘贴仓库地址，点击 **安装（Install）**，安装完成后点击 **立即启用（Enable now）**：
+
+```
+https://github.com/jwq0105/DSH-quota-meter
+```
+
+如果直接关闭对话框而没有点击「立即启用」，插件会处于已安装但关闭的状态，到插件页面的卡片上打开开关即可。使用 `dsh` 命令行安装：
+
+```sh
+dsh plugin --profile <profile> add github:jwq0105/DSH-quota-meter
+```
+
+profile 中会记录依赖 `github:jwq0105/DSH-quota-meter`，锁文件会固定安装时的提交。Git 安装不能自动更新：先移除插件，再重新添加，即可获取最新提交。
+
+如果 DeepSeek Harness 提示无法连接 GitHub，请使用下面的 ZIP 方式；从解压后的本地目录安装不需要连接 GitHub。
+
+### 安装下载的 ZIP
+
+在 GitHub 上点 **Code → Download ZIP** 下载的是源码压缩包，DSH 不能直接安装它：**添加插件** 不接受 `.zip` 文件，也不接受 GitHub 的 ZIP 下载链接。请先解压，再在 **插件 → 添加插件** 中填写或选择**直接包含 `package.json`** 的那一层文件夹（同层还应有 `client.js`、`index.js`、`cordis.patch.yml`），点击 **安装**，完成后点击 **立即启用**。
+
+Windows 的「全部解压缩…」经常会生成两层同名目录，例如 `C:\Users\<你>\Downloads\DSH-quota-meter-main\DSH-quota-meter-main`。外层目录里只有内层目录，没有 `package.json`，选外层会提示读不到 `package.json`；应选内层目录。
+
+### 包结构
+
+`package.json` 中的包名是 `quota-meter-1.0.0`；`cordis.patch.yml` 的插件行用同一个包名（行 `id` 为 `quota-meter`），`client.js` 顶部的 loader `id` 也使用该包名。会话投影键 `quotaMeterCost` 与包名无关。所有运行文件都已提交到仓库，Git 安装不需要批准任何构建脚本。
